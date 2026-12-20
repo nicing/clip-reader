@@ -1,0 +1,171 @@
+{
+  "manifest": {
+    "app": {
+      "name": "Clip"
+    },
+    "preview": {
+      "clip": {
+        "inspector": {
+          "name": "笔记"
+        }
+      }
+    }
+  },
+  "window": {
+    "bridge": {
+      "title": "桥接状态",
+      "description": "浏览器扩展会直接连接本机桥接服务，插件会把内容导入到 Eagle。",
+      "recheck": "重新检查桥接",
+      "state": {
+        "checking": "检查中",
+        "normal": "正常",
+        "error": "异常"
+      },
+      "address": {
+        "starting": "监听地址： 正在启动...",
+        "checking": "监听地址： 正在检查...",
+        "listening": "监听地址： 127.0.0.1:{{port}}",
+        "notStarted": "监听地址： 未启动",
+        "startupFailed": "监听地址： 启动失败"
+      },
+      "status": {
+        "ready": "就绪",
+        "startupFailed": "插件启动失败：{{message}}",
+        "bridgeFailed": "桥接启动失败：{{message}}",
+        "bridgeListening": "桥接已监听 127.0.0.1:{{port}}",
+        "bridgeNotStarted": "桥接未启动",
+        "scriptLoadFailed": "插件脚本加载失败：window/index.js",
+        "edgeTtsBundleMissing": "无法加载 edge-tts bundle (lib/edge-tts.cjs)：{{message}}；候选路径：{{candidates}}",
+        "portsOccupied": "端口 {{start}}-{{end}} 均已占用"
+      }
+    },
+    "errors": {
+      "syndicationEmpty": "{{language}}: 返回空对象",
+      "syndicationNoContent": "{{language}}: 无正文和媒体",
+      "syndicationAllFailed": "Syndication 全部失败：{{errors}}",
+      "oembedEmpty": "oEmbed 返回空对象",
+      "importAddFromPathFailed": "导入失败：addFromPath 返回 {{value}}"
+    }
+  },
+  "viewer": {
+    "title": "Clip Viewer",
+    "loading": "加载中...",
+    "parsing": "解析中...",
+    "bridgeMissing": "未检测到 Eagle 插件桥接，请打开 Eagle 并启动 Clip",
+    "offlineResolveFailed": "（离线解析失败：{{message}}）",
+    "emptyRestricted": "这是纯文本/受限内容的占位视图：未能抓取正文（可能需要登录或页面未公开）。",
+    "eagleApiMissing": "提示：当前 viewer 未检测到 Eagle API，无法通过 itemId 解析离线媒体路径。",
+    "audio": "音频",
+    "video": "视频",
+    "by": "作者：",
+    "source": "来源",
+    "link": "链接",
+    "previewFailed": "预览失败：{{message}}\n\n路径：{{path}}",
+    "highlight": {
+      "copyText": "复制高亮文本",
+      "copied": "已复制"
+    },
+    "toolbar": {
+      "playAudio": "朗读",
+      "playMedia": "播放",
+      "pauseMedia": "暂停",
+      "playVideo": "播放视频",
+      "pauseVideo": "暂停视频",
+      "playContentAudio": "播放音频",
+      "pauseContentAudio": "暂停音频",
+      "loadingAudio": "加载中",
+      "pauseAudio": "暂停",
+      "translate": "翻译",
+      "translating": "翻译中",
+      "typography": "样式",
+      "viewOriginal": "查看原文",
+      "export": "导出"
+    },
+    "typography": {
+      "background": "背景颜色",
+      "backgroundWhite": "白色背景",
+      "backgroundGray": "灰色背景",
+      "backgroundSand": "沙色背景",
+      "backgroundBlue": "蓝色背景",
+      "backgroundBlack": "黑色背景",
+      "typefont": "字体",
+      "fontSize": "字号",
+      "spacing": "行距",
+      "width": "左右边距",
+      "systemDefault": "系统默认",
+      "decrease": "减小{{label}}",
+      "increase": "增大{{label}}",
+      "presetMini": "迷你",
+      "presetSmall": "小",
+      "presetCompact": "紧凑",
+      "presetStandard": "标准",
+      "presetLarge": "大"
+    },
+    "translate": {
+      "source": "原文",
+      "to": "译文",
+      "style": "译文样式",
+      "immersive": "沉浸",
+      "translationOnly": "只展示译文",
+      "action": "翻译",
+      "detectLanguage": "检测语言",
+      "detected": "{{language}}（已检测）",
+      "failed": "翻译失败",
+      "statusFailed": "翻译状态获取失败：{{status}}",
+      "unavailable": "不可用",
+      "updated": "已更新",
+      "inProgress": "翻译中...",
+      "languageEnglish": "英语",
+      "languageChineseSimplified": "中文（简体）",
+      "languageChineseTraditional": "中文（繁体）",
+      "languageJapanese": "日语",
+      "languageKorean": "韩语",
+      "languageFrench": "法语",
+      "languageGerman": "德语",
+      "languageSpanish": "西班牙语"
+    },
+    "export": {
+      "copyHighlight": "复制高亮",
+      "copyLink": "复制链接",
+      "copyAllText": "复制全文"
+    },
+    "feedback": {
+      "unsupported": "不支持",
+      "noText": "没有文本",
+      "noSource": "没有来源",
+      "noLink": "没有链接",
+      "noHighlight": "没有高亮",
+      "copied": "已复制",
+      "unavailable": "不可用",
+      "generationFailed": "生成失败",
+      "unableToPlay": "无法播放",
+      "playbackFailed": "播放失败",
+      "audioStreamMissing": "未生成音频流"
+    },
+    "media": {
+      "play": "播放",
+      "pause": "暂停",
+      "loading": "加载中",
+      "backward15": "后退 15 秒",
+      "forward30": "前进 30 秒",
+      "audioProgress": "音频进度",
+      "videoProgress": "视频进度",
+      "speed": "速度",
+      "playbackRate": "语速 {{rate}}",
+      "mute": "静音",
+      "unmute": "取消静音",
+      "return": "取消吸顶",
+      "fullscreen": "全屏",
+      "exitFullscreen": "退出全屏",
+      "more": "更多",
+      "pictureInPicture": "画中画"
+    }
+  },
+  "inspector": {
+    "title": "笔记",
+    "placeholder": "在详情中高亮文字后，内容将自动同步到这里...",
+    "copyAll": "复制全部",
+    "copied": "已复制",
+    "copyFailed": "复制失败"
+  }
+}

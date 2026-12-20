@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Clip Reader</title><link rel="stylesheet" href="/welcome.css"><link rel="stylesheet" href="/panel.css"></head>
+<body class="panel-page"><main id="panel-content"><h1 id="panel-heading"></h1>
+  <section id="preferences" hidden>
+    <section class="settings-group" aria-labelledby="general-heading"><h2 id="general-heading"></h2>
+      <div class="setting-tile"><div class="setting-copy"><label id="language-label" for="language"></label><p id="language-description"></p></div><span class="settings-select"><select id="language" aria-describedby="language-description"><option value="system"></option><option value="zh-CN">简体中文</option><option value="en">English</option></select><svg aria-hidden="true" width="12" height="16" viewBox="0 0 12 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 3-3 3 3M3 10l3 3 3-3"/></svg></span></div>
+      <div class="setting-tile"><div class="setting-copy"><span id="appearance-label"></span><p id="appearance-description"></p></div><fieldset id="appearance" class="appearance-segments" aria-labelledby="appearance-label" aria-describedby="appearance-description"><label><input type="radio" name="appearance" value="system"><span id="appearance-system"></span></label><label><input type="radio" name="appearance" value="light"><span id="appearance-light"></span></label><label><input type="radio" name="appearance" value="dark"><span id="appearance-dark"></span></label></fieldset></div>
+    </section>
+    <section class="settings-group" aria-labelledby="x-sync-heading"><h2 id="x-sync-heading"></h2><div class="setting-tile"><div class="setting-copy"><label for="x-sync-enabled" id="x-sync-label"></label><p id="x-sync-account" role="status"></p><p id="x-sync-status" role="status"></p></div><div class="x-sync-controls"><input type="checkbox" id="x-sync-enabled"><button id="x-sync-now" class="settings-control" type="button"></button></div></div></section>
+    <section class="settings-group" aria-labelledby="shortcuts-group-heading"><h2 id="shortcuts-group-heading"></h2><div class="setting-tile"><div class="setting-copy"><span id="shortcuts-label"></span><p id="shortcuts-description"></p></div><button id="open-shortcuts" class="settings-control" type="button"></button></div></section>
+    <section class="settings-group" aria-labelledby="updates-heading"><h2 id="updates-heading"></h2><div class="setting-tile"><div class="setting-copy"><span id="updates-version"></span><p id="updates-status" role="status" aria-live="polite"></p></div><button id="update-action" class="settings-control" type="button"></button></div></section>
+  </section>
+  <form id="rename-form" hidden><label for="article-title" id="title-label"></label><input id="article-title" maxlength="1000" required><div class="panel-actions"><button id="cancel" class="quiet" type="button"></button><button id="save" class="quiet" type="submit"></button></div></form>
+  <p id="panel-error" role="alert"></p></main>
+  <dialog id="settings-shortcuts" aria-labelledby="settings-shortcuts-heading"><button id="close-settings-shortcuts" class="close-button" type="button" aria-label="Close">×</button><h2 id="settings-shortcuts-heading"></h2><dl id="settings-shortcut-list"></dl></dialog>
+  <script src="/panel.js"></script>
+</body></html>

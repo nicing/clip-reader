@@ -1,0 +1,171 @@
+{
+  "manifest": {
+    "app": {
+      "name": "Clip"
+    },
+    "preview": {
+      "clip": {
+        "inspector": {
+          "name": "筆記"
+        }
+      }
+    }
+  },
+  "window": {
+    "bridge": {
+      "title": "橋接狀態",
+      "description": "瀏覽器擴充功能會直接連接本機橋接服務，插件會將內容匯入到 Eagle。",
+      "recheck": "重新檢查橋接",
+      "state": {
+        "checking": "檢查中",
+        "normal": "正常",
+        "error": "異常"
+      },
+      "address": {
+        "starting": "監聽地址： 正在啟動...",
+        "checking": "監聽地址： 正在檢查...",
+        "listening": "監聽地址： 127.0.0.1:{{port}}",
+        "notStarted": "監聽地址： 未啟動",
+        "startupFailed": "監聽地址： 啟動失敗"
+      },
+      "status": {
+        "ready": "就緒",
+        "startupFailed": "插件啟動失敗：{{message}}",
+        "bridgeFailed": "橋接啟動失敗：{{message}}",
+        "bridgeListening": "橋接已監聽 127.0.0.1:{{port}}",
+        "bridgeNotStarted": "橋接未啟動",
+        "scriptLoadFailed": "插件腳本載入失敗：window/index.js",
+        "edgeTtsBundleMissing": "無法載入 edge-tts bundle (lib/edge-tts.cjs)：{{message}}；候選路徑：{{candidates}}",
+        "portsOccupied": "連接埠 {{start}}-{{end}} 均已被占用"
+      }
+    },
+    "errors": {
+      "syndicationEmpty": "{{language}}: 回傳空物件",
+      "syndicationNoContent": "{{language}}: 無正文和媒體",
+      "syndicationAllFailed": "Syndication 全部失敗：{{errors}}",
+      "oembedEmpty": "oEmbed 回傳空物件",
+      "importAddFromPathFailed": "匯入失敗：addFromPath 回傳 {{value}}"
+    }
+  },
+  "viewer": {
+    "title": "Clip Viewer",
+    "loading": "載入中...",
+    "parsing": "解析中...",
+    "bridgeMissing": "未偵測到 Eagle 插件橋接，請開啟 Eagle 並啟動 Clip",
+    "offlineResolveFailed": "（離線解析失敗：{{message}}）",
+    "emptyRestricted": "這是純文字/受限內容的占位視圖：未能抓取正文（可能需要登入或頁面未公開）。",
+    "eagleApiMissing": "提示：目前 viewer 未偵測到 Eagle API，無法透過 itemId 解析離線媒體路徑。",
+    "audio": "音訊",
+    "video": "影片",
+    "by": "作者：",
+    "source": "來源",
+    "link": "連結",
+    "previewFailed": "預覽失敗：{{message}}\n\n路徑：{{path}}",
+    "highlight": {
+      "copyText": "複製高亮文字",
+      "copied": "已複製"
+    },
+    "toolbar": {
+      "playAudio": "朗讀",
+      "playMedia": "播放",
+      "pauseMedia": "暫停",
+      "playVideo": "播放影片",
+      "pauseVideo": "暫停影片",
+      "playContentAudio": "播放音訊",
+      "pauseContentAudio": "暫停音訊",
+      "loadingAudio": "載入中",
+      "pauseAudio": "暫停",
+      "translate": "翻譯",
+      "translating": "翻譯中",
+      "typography": "樣式",
+      "viewOriginal": "查看原文",
+      "export": "匯出"
+    },
+    "typography": {
+      "background": "背景顏色",
+      "backgroundWhite": "白色背景",
+      "backgroundGray": "灰色背景",
+      "backgroundSand": "沙色背景",
+      "backgroundBlue": "藍色背景",
+      "backgroundBlack": "黑色背景",
+      "typefont": "字體",
+      "fontSize": "字號",
+      "spacing": "行距",
+      "width": "左右邊距",
+      "systemDefault": "系統預設",
+      "decrease": "減小{{label}}",
+      "increase": "增大{{label}}",
+      "presetMini": "迷你",
+      "presetSmall": "小",
+      "presetCompact": "緊湊",
+      "presetStandard": "標準",
+      "presetLarge": "大"
+    },
+    "translate": {
+      "source": "原文",
+      "to": "譯文",
+      "style": "譯文樣式",
+      "immersive": "沉浸",
+      "translationOnly": "只展示譯文",
+      "action": "翻譯",
+      "detectLanguage": "偵測語言",
+      "detected": "{{language}}（已偵測）",
+      "failed": "翻譯失敗",
+      "statusFailed": "翻譯狀態取得失敗：{{status}}",
+      "unavailable": "不可用",
+      "updated": "已更新",
+      "inProgress": "翻譯中...",
+      "languageEnglish": "英文",
+      "languageChineseSimplified": "中文（簡體）",
+      "languageChineseTraditional": "中文（繁體）",
+      "languageJapanese": "日文",
+      "languageKorean": "韓文",
+      "languageFrench": "法文",
+      "languageGerman": "德文",
+      "languageSpanish": "西班牙文"
+    },
+    "export": {
+      "copyHighlight": "複製高亮",
+      "copyLink": "複製連結",
+      "copyAllText": "複製全文"
+    },
+    "feedback": {
+      "unsupported": "不支援",
+      "noText": "沒有文字",
+      "noSource": "沒有來源",
+      "noLink": "沒有連結",
+      "noHighlight": "沒有高亮",
+      "copied": "已複製",
+      "unavailable": "不可用",
+      "generationFailed": "生成失敗",
+      "unableToPlay": "無法播放",
+      "playbackFailed": "播放失敗",
+      "audioStreamMissing": "未生成音訊串流"
+    },
+    "media": {
+      "play": "播放",
+      "pause": "暫停",
+      "loading": "載入中",
+      "backward15": "後退 15 秒",
+      "forward30": "前進 30 秒",
+      "audioProgress": "音訊進度",
+      "videoProgress": "影片進度",
+      "speed": "速度",
+      "playbackRate": "語速 {{rate}}",
+      "mute": "靜音",
+      "unmute": "取消靜音",
+      "return": "回到原位",
+      "fullscreen": "全螢幕",
+      "exitFullscreen": "退出全螢幕",
+      "more": "更多",
+      "pictureInPicture": "子母畫面"
+    }
+  },
+  "inspector": {
+    "title": "筆記",
+    "placeholder": "在詳情中高亮文字後，內容將自動同步到這裡...",
+    "copyAll": "複製全部",
+    "copied": "已複製",
+    "copyFailed": "複製失敗"
+  }
+}

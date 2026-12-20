@@ -1,0 +1,171 @@
+{
+  "manifest": {
+    "app": {
+      "name": "Clip"
+    },
+    "preview": {
+      "clip": {
+        "inspector": {
+          "name": "Note"
+        }
+      }
+    }
+  },
+  "window": {
+    "bridge": {
+      "title": "Bridge Status",
+      "description": "The browser extension connects directly to the local bridge service. The plugin imports content into Eagle.",
+      "recheck": "Recheck Bridge",
+      "state": {
+        "checking": "Checking",
+        "normal": "Normal",
+        "error": "Error"
+      },
+      "address": {
+        "starting": "Listening address: starting...",
+        "checking": "Listening address: checking...",
+        "listening": "Listening address: 127.0.0.1:{{port}}",
+        "notStarted": "Listening address: not started",
+        "startupFailed": "Listening address: startup failed"
+      },
+      "status": {
+        "ready": "Ready",
+        "startupFailed": "Plugin startup failed: {{message}}",
+        "bridgeFailed": "Bridge startup failed: {{message}}",
+        "bridgeListening": "Bridge listening on 127.0.0.1:{{port}}",
+        "bridgeNotStarted": "Bridge not started",
+        "scriptLoadFailed": "Plugin script failed to load: window/index.js",
+        "edgeTtsBundleMissing": "Unable to load edge-tts bundle (lib/edge-tts.cjs): {{message}}; candidates: {{candidates}}",
+        "portsOccupied": "Ports {{start}}-{{end}} are all in use"
+      }
+    },
+    "errors": {
+      "syndicationEmpty": "{{language}}: empty payload",
+      "syndicationNoContent": "{{language}}: no text or media",
+      "syndicationAllFailed": "All Syndication attempts failed: {{errors}}",
+      "oembedEmpty": "oEmbed returned an empty payload",
+      "importAddFromPathFailed": "Import failed: addFromPath returned {{value}}"
+    }
+  },
+  "viewer": {
+    "title": "Clip Viewer",
+    "loading": "Loading...",
+    "parsing": "Parsing...",
+    "bridgeMissing": "Eagle plugin bridge not detected. Open Eagle and start Clip.",
+    "offlineResolveFailed": "(Offline resolution failed: {{message}})",
+    "emptyRestricted": "Placeholder view for plain text or restricted content: the body could not be captured. It may require login or the page may not be public.",
+    "eagleApiMissing": "Tip: Eagle API was not detected in the viewer, so offline media paths cannot be resolved by itemId.",
+    "audio": "Audio",
+    "video": "Video",
+    "by": "By",
+    "source": "Source",
+    "link": "Link",
+    "previewFailed": "Preview failed: {{message}}\n\nPath: {{path}}",
+    "highlight": {
+      "copyText": "Copy highlight text",
+      "copied": "Copied"
+    },
+    "toolbar": {
+      "playAudio": "Play audio",
+      "playMedia": "Play media",
+      "pauseMedia": "Pause media",
+      "playVideo": "Play video",
+      "pauseVideo": "Pause video",
+      "playContentAudio": "Play audio",
+      "pauseContentAudio": "Pause audio",
+      "loadingAudio": "Loading audio",
+      "pauseAudio": "Pause audio",
+      "translate": "Translate",
+      "translating": "Translating",
+      "typography": "Typography",
+      "viewOriginal": "View Original",
+      "export": "Export"
+    },
+    "typography": {
+      "background": "Background",
+      "backgroundWhite": "White background",
+      "backgroundGray": "Gray background",
+      "backgroundSand": "Sand background",
+      "backgroundBlue": "Blue background",
+      "backgroundBlack": "Black background",
+      "typefont": "Typefont",
+      "fontSize": "Font size",
+      "spacing": "Spacing",
+      "width": "Width",
+      "systemDefault": "System Default",
+      "decrease": "Decrease {{label}}",
+      "increase": "Increase {{label}}",
+      "presetMini": "Mini",
+      "presetSmall": "Small",
+      "presetCompact": "Compact",
+      "presetStandard": "Standard",
+      "presetLarge": "Large"
+    },
+    "translate": {
+      "source": "Source",
+      "to": "to",
+      "style": "Style",
+      "immersive": "Immersive",
+      "translationOnly": "Translation only",
+      "action": "Translate",
+      "detectLanguage": "Detect language",
+      "detected": "{{language}} (detected)",
+      "failed": "Translation failed",
+      "statusFailed": "Translate status failed: {{status}}",
+      "unavailable": "Unavailable",
+      "updated": "Updated",
+      "inProgress": "Translating...",
+      "languageEnglish": "English",
+      "languageChineseSimplified": "Chinese (Simplified)",
+      "languageChineseTraditional": "Chinese (Traditional)",
+      "languageJapanese": "Japanese",
+      "languageKorean": "Korean",
+      "languageFrench": "French",
+      "languageGerman": "German",
+      "languageSpanish": "Spanish"
+    },
+    "export": {
+      "copyHighlight": "Copy highlight",
+      "copyLink": "Copy link",
+      "copyAllText": "Copy all text"
+    },
+    "feedback": {
+      "unsupported": "Unsupported",
+      "noText": "No text",
+      "noSource": "No source",
+      "noLink": "No link",
+      "noHighlight": "No highlight",
+      "copied": "Copied",
+      "unavailable": "Unavailable",
+      "generationFailed": "Generation failed",
+      "unableToPlay": "Unable to play",
+      "playbackFailed": "Playback failed",
+      "audioStreamMissing": "No audio stream was generated"
+    },
+    "media": {
+      "play": "Play",
+      "pause": "Pause",
+      "loading": "Loading",
+      "backward15": "Back 15 seconds",
+      "forward30": "Forward 30 seconds",
+      "audioProgress": "Audio progress",
+      "videoProgress": "Video progress",
+      "speed": "Speed",
+      "playbackRate": "Speed {{rate}}",
+      "mute": "Mute",
+      "unmute": "Unmute",
+      "return": "Return",
+      "fullscreen": "Fullscreen",
+      "exitFullscreen": "Exit fullscreen",
+      "more": "More",
+      "pictureInPicture": "Picture in picture"
+    }
+  },
+  "inspector": {
+    "title": "Note",
+    "placeholder": "After you highlight text in the details view, it will sync here automatically...",
+    "copyAll": "Copy all",
+    "copied": "Copied",
+    "copyFailed": "Copy failed"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "clip-reader",
+  "productName": "Clip Reader",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Eagle Clip Reader as an independent macOS app",
+  "main": "src/main.cjs",
+  "scripts": {
+    "prepare:reader": "node scripts/prepare-reader.cjs",
+    "start": "npm run prepare:reader && electron .",
+    "test": "node scripts/prepare-reader.cjs --skip-font-check && node --test test/*.test.cjs",
+    "test:ui": "npm run prepare:reader && node test/reader-ui.cjs",
+    "test:translation": "npm run prepare:reader && node test/auto-translation.cjs",
+    "test:x-sync": "npm run prepare:reader && node test/x-article-ui.cjs && node test/x-login-cleanup.cjs",
+    "test:filters": "npm run prepare:reader && node test/article-filters-ui.cjs && node test/article-read-loading.cjs",
+    "test:article-shortcuts": "npm run prepare:reader && node test/article-shortcuts-ui.cjs",
+    "test:undo": "npm run prepare:reader && node test/article-undo-ui.cjs && node test/delete-loading.cjs",
+    "test:highlights": "npm run prepare:reader && node test/highlights-ui.cjs && node test/highlight-navigation-ui.cjs",
+    "test:video": "npm run prepare:reader && node --test test/video-capture.test.cjs && node test/video-capture-ui.cjs && node test/platform-extraction.cjs",
+    "test:video:live": "npm run prepare:reader && node test/video-live.cjs",
+    "test:library": "npm run prepare:reader && node test/library-ui.cjs && node test/navigation-close.cjs && node test/delete-loading.cjs && node test/sidebar-zoom.cjs && node test/sidebar-resize.cjs && node test/sidebar-shortcuts.cjs && node test/window-activation.cjs && node test/two-column-ui.cjs && node test/settings-ui.cjs && node test/fonts-ui.cjs && node test/reader-heading.cjs",
+    "build": "npm test && npm run prepare:reader && node scripts/package.cjs",
+    "build:release": "npm test && node scripts/release.cjs",
+    "test:updates": "npm run prepare:reader && node --test test/updates.test.cjs && node test/updates-ui.cjs",
+    "prepare:fonts": "node scripts/prepare-fonts.cjs",
+    "publish:release": "node scripts/publish.cjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "acorn": "8.19.0",
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.61.1"
+  },
+  "author": "Beijing Lesign Technology Co., Ltd.",
+  "homepage": "https://github.com/nicing/clip-reader",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nicing/clip-reader.git"
+  },
+  "license": "AGPL-3.0-only",
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "overrides": {
+    "electron-updater": {
+      "semver": "7.8.6"
+    }
+  }
+}

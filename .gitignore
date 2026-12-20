@@ -1,0 +1,14 @@
+node_modules/
+generated/
+dist/
+test-results/
+release/
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.key
+.DS_Store
+assets/fonts/*.ttf
+assets/fonts/*.woff2

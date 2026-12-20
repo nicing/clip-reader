@@ -1,0 +1,46 @@
+#reader-sidebar-toggle {
+  position: fixed;
+  left: calc(var(--toolbar-inset) + 11px);
+  top: 16px;
+  z-index: 61;
+  -webkit-app-region: no-drag;
+}
+
+#reader-sidebar-toggle[hidden] {
+  display: none;
+}
+
+.header-container {
+  padding-top: 8px;
+}
+
+.content {
+  width: calc(100% - 2 * var(--reader-gutter, 24px));
+  min-width: min(320px, calc(100% - 48px));
+  max-width: calc(100% - 48px);
+}
+
+.tts-player-dock__inner {
+  width: calc(100vw - 2 * var(--reader-gutter, 24px));
+  min-width: min(320px, 100%);
+}
+
+.rich figure {
+  margin: 0;
+}
+
+.rich img,
+.img {
+  display: block;
+  margin: 0;
+  padding: 12px 0;
+}
+
+.img {
+  background-clip: content-box;
+}
+
+.rich img {
+  max-width: 100%;
+  height: auto;
+}

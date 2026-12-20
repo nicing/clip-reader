@@ -1,0 +1,12 @@
+OPPO Sans is used by Clip Reader. Copyright belongs to OPPO.
+Official license and download: https://www.coloros.com/index/newsdetail?id=72
+
+Official terms allow free personal and commercial use, subject to:
+1. Do not modify or further develop the font.
+2. Do not sell the font.
+3. Do not provide alternative font download channels.
+4. Do not use the font for unlawful purposes.
+
+Clip Reader retains the original font files and their metadata. Font files
+are used as part of the application, and are excluded from this public source
+repository. The font is not licensed under the application's AGPL license.

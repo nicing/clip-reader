@@ -1,0 +1,38 @@
+[
+  {
+    "family": "MiSans",
+    "label": "MiSans",
+    "regular": "MiSans-regular.woff2",
+    "bold": "MiSans-bold.woff2"
+  },
+  {
+    "family": "HarmonyOS Sans SC",
+    "label": "HarmonyOS Sans SC",
+    "regular": "HarmonyOS-Sans-SC-regular.ttf",
+    "bold": "HarmonyOS-Sans-SC-bold.ttf"
+  },
+  {
+    "family": "vivo Sans",
+    "label": "vivo Sans",
+    "regular": "vivo-Sans-regular.ttf",
+    "bold": "vivo-Sans-bold.ttf"
+  },
+  {
+    "family": "Alibaba PuHuiTi",
+    "label": "阿里巴巴普惠体",
+    "regular": "Alibaba-PuHuiTi-regular.ttf",
+    "bold": "Alibaba-PuHuiTi-bold.ttf"
+  },
+  {
+    "family": "Alibaba Health Font 2.0 CN",
+    "label": "阿里健康体 2.0",
+    "regular": "Alibaba-Health-2-regular.ttf",
+    "bold": "Alibaba-Health-2-bold.ttf"
+  },
+  {
+    "family": "OPPO Sans",
+    "label": "OPPO Sans",
+    "regular": "OPPO-Sans-regular.ttf",
+    "bold": "OPPO-Sans-bold.ttf"
+  }
+]

@@ -1,0 +1,23 @@
+module.exports = {
+  appId: "com.nicing.clip-reader",
+  productName: "Clip Reader",
+  forceCodeSigning: true,
+  asar: false,
+  directories: { output: "release", buildResources: "build" },
+  files: ["src/**/*", "generated/**/*", "!generated/ClipReader.iconset/**/*", "!generated/ClipReader.icns", "assets/**/*", "licenses/**/*", "vendor/clip/**/*", "LICENSE", "THIRD_PARTY_NOTICES.md", "package.json"],
+  publish: { provider: "github", owner: "nicing", repo: "clip-reader", releaseType: "release" },
+  mac: {
+    category: "public.app-category.productivity",
+    icon: "generated/ClipReader.icns",
+    identity: "Beijing Lesign Technology Co., Ltd. (67WP28R9W2)",
+    hardenedRuntime: true,
+    signIgnore: ["\\.pak$"],
+    entitlements: "build/entitlements.mac.plist",
+    entitlementsInherit: "build/entitlements.mac.plist",
+    notarize: process.env.CLIP_READER_NOTARIZE === "1",
+    target: [{ target: "dmg", arch: ["universal"] }, { target: "zip", arch: ["universal"] }],
+    artifactName: "Clip-Reader-${version}-${arch}.${ext}",
+    extendInfo: { CFBundleDocumentTypes: [{ CFBundleTypeName: "Clip document", CFBundleTypeRole: "Viewer", LSHandlerRank: "Alternate", CFBundleTypeExtensions: ["clip"] }] },
+  },
+  dmg: { sign: true, writeUpdateInfo: false },
+};

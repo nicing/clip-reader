@@ -1,0 +1,171 @@
+{
+  "manifest": {
+    "app": {
+      "name": "Clip"
+    },
+    "preview": {
+      "clip": {
+        "inspector": {
+          "name": "노트"
+        }
+      }
+    }
+  },
+  "window": {
+    "bridge": {
+      "title": "브리지 상태",
+      "description": "브라우저 확장 프로그램은 로컬 브리지 서비스에 직접 연결됩니다. 플러그인은 콘텐츠를 Eagle로 가져옵니다.",
+      "recheck": "브리지 다시 확인",
+      "state": {
+        "checking": "확인 중",
+        "normal": "정상",
+        "error": "오류"
+      },
+      "address": {
+        "starting": "수신 주소: 시작 중...",
+        "checking": "수신 주소: 확인 중...",
+        "listening": "수신 주소: 127.0.0.1:{{port}}",
+        "notStarted": "수신 주소: 시작되지 않음",
+        "startupFailed": "수신 주소: 시작 실패"
+      },
+      "status": {
+        "ready": "준비됨",
+        "startupFailed": "플러그인 시작 실패: {{message}}",
+        "bridgeFailed": "브리지 시작 실패: {{message}}",
+        "bridgeListening": "브리지가 127.0.0.1:{{port}}에서 수신 중",
+        "bridgeNotStarted": "브리지가 시작되지 않음",
+        "scriptLoadFailed": "플러그인 스크립트를 불러오지 못했습니다: window/index.js",
+        "edgeTtsBundleMissing": "edge-tts 번들을 불러오지 못했습니다(lib/edge-tts.cjs): {{message}}; 후보 경로: {{candidates}}",
+        "portsOccupied": "{{start}}-{{end}} 포트가 모두 사용 중입니다"
+      }
+    },
+    "errors": {
+      "syndicationEmpty": "{{language}}: 빈 페이로드",
+      "syndicationNoContent": "{{language}}: 본문이나 미디어가 없음",
+      "syndicationAllFailed": "모든 Syndication 시도가 실패했습니다: {{errors}}",
+      "oembedEmpty": "oEmbed가 빈 페이로드를 반환했습니다",
+      "importAddFromPathFailed": "가져오기 실패: addFromPath가 {{value}}을(를) 반환했습니다"
+    }
+  },
+  "viewer": {
+    "title": "Clip 뷰어",
+    "loading": "로딩 중...",
+    "parsing": "분석 중...",
+    "bridgeMissing": "Eagle 플러그인 브리지를 감지하지 못했습니다. Eagle을 열고 Clip을 시작하세요.",
+    "offlineResolveFailed": "(오프라인 확인 실패: {{message}})",
+    "emptyRestricted": "일반 텍스트 또는 제한된 콘텐츠의 자리 표시자 화면입니다. 본문을 캡처하지 못했습니다. 로그인이 필요하거나 페이지가 공개되지 않았을 수 있습니다.",
+    "eagleApiMissing": "팁: 뷰어에서 Eagle API가 감지되지 않아 itemId로 오프라인 미디어 경로를 확인할 수 없습니다.",
+    "audio": "오디오",
+    "video": "비디오",
+    "by": "작성자",
+    "source": "출처",
+    "link": "링크",
+    "previewFailed": "미리보기 실패: {{message}}\n\n경로: {{path}}",
+    "highlight": {
+      "copyText": "하이라이트 텍스트 복사",
+      "copied": "복사됨"
+    },
+    "toolbar": {
+      "playAudio": "읽어주기",
+      "playMedia": "미디어 재생",
+      "pauseMedia": "미디어 일시정지",
+      "playVideo": "동영상 재생",
+      "pauseVideo": "동영상 일시정지",
+      "playContentAudio": "오디오 재생",
+      "pauseContentAudio": "오디오 일시정지",
+      "loadingAudio": "읽어주기 로딩 중",
+      "pauseAudio": "읽어주기 일시정지",
+      "translate": "번역",
+      "translating": "번역 중",
+      "typography": "스타일",
+      "viewOriginal": "원문 보기",
+      "export": "내보내기"
+    },
+    "typography": {
+      "background": "배경 색상",
+      "backgroundWhite": "흰색 배경",
+      "backgroundGray": "회색 배경",
+      "backgroundSand": "샌드 배경",
+      "backgroundBlue": "파란색 배경",
+      "backgroundBlack": "검은색 배경",
+      "typefont": "글꼴",
+      "fontSize": "글자 크기",
+      "spacing": "줄 간격",
+      "width": "좌우 여백",
+      "systemDefault": "시스템 기본값",
+      "decrease": "{{label}} 줄이기",
+      "increase": "{{label}} 늘리기",
+      "presetMini": "미니",
+      "presetSmall": "작게",
+      "presetCompact": "촘촘하게",
+      "presetStandard": "표준",
+      "presetLarge": "크게"
+    },
+    "translate": {
+      "source": "원문",
+      "to": "번역문",
+      "style": "번역문 스타일",
+      "immersive": "몰입",
+      "translationOnly": "번역문만 표시",
+      "action": "번역",
+      "detectLanguage": "언어 감지",
+      "detected": "{{language}}(감지됨)",
+      "failed": "번역 실패",
+      "statusFailed": "번역 상태를 가져오지 못했습니다: {{status}}",
+      "unavailable": "사용할 수 없음",
+      "updated": "업데이트됨",
+      "inProgress": "번역 중...",
+      "languageEnglish": "영어",
+      "languageChineseSimplified": "중국어(간체)",
+      "languageChineseTraditional": "중국어(번체)",
+      "languageJapanese": "일본어",
+      "languageKorean": "한국어",
+      "languageFrench": "프랑스어",
+      "languageGerman": "독일어",
+      "languageSpanish": "스페인어"
+    },
+    "export": {
+      "copyHighlight": "하이라이트 복사",
+      "copyLink": "링크 복사",
+      "copyAllText": "전체 텍스트 복사"
+    },
+    "feedback": {
+      "unsupported": "지원되지 않음",
+      "noText": "텍스트 없음",
+      "noSource": "출처 없음",
+      "noLink": "링크 없음",
+      "noHighlight": "하이라이트 없음",
+      "copied": "복사됨",
+      "unavailable": "사용할 수 없음",
+      "generationFailed": "생성 실패",
+      "unableToPlay": "재생할 수 없음",
+      "playbackFailed": "재생 실패",
+      "audioStreamMissing": "오디오 스트림이 생성되지 않았습니다"
+    },
+    "media": {
+      "play": "재생",
+      "pause": "일시정지",
+      "loading": "로딩 중",
+      "backward15": "15초 뒤로",
+      "forward30": "30초 앞으로",
+      "audioProgress": "오디오 진행률",
+      "videoProgress": "비디오 진행률",
+      "speed": "속도",
+      "playbackRate": "속도 {{rate}}",
+      "mute": "음소거",
+      "unmute": "음소거 해제",
+      "return": "원래 위치로",
+      "fullscreen": "전체 화면",
+      "exitFullscreen": "전체 화면 종료",
+      "more": "더 보기",
+      "pictureInPicture": "화면 속 화면"
+    }
+  },
+  "inspector": {
+    "title": "노트",
+    "placeholder": "상세 보기에서 텍스트를 하이라이트하면 여기에 자동으로 동기화됩니다...",
+    "copyAll": "전체 복사",
+    "copied": "복사됨",
+    "copyFailed": "복사 실패"
+  }
+}
