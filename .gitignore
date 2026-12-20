@@ -1,6 +1,8 @@
 node_modules/
 generated/
 dist/
+!vendor/clip/Eagle-extension/vendor/fieldtheory-embedded/dist/
+!vendor/clip/Eagle-extension/vendor/fieldtheory-embedded/dist/*.js
 test-results/
 release/
 .env

@@ -5,6 +5,7 @@ const profile = process.env.APPLE_KEYCHAIN_PROFILE;
 const key = process.env.APPLE_API_KEY, keyId = process.env.APPLE_API_KEY_ID, issuer = process.env.APPLE_API_ISSUER;
 const credentials = profile ? ["--keychain-profile", profile] : key && keyId && issuer ? ["--key", key, "--key-id", keyId, "--issuer", issuer] : null;
 if (!credentials) throw new Error("Set APPLE_KEYCHAIN_PROFILE or the three APPLE_API_* variables. Credentials must stay outside the repository.");
+fs.rmSync(release, { recursive: true, force: true });
 const run = (command, args, options = {}) => execFileSync(command, args, { cwd: root, stdio: "inherit", ...options });
 run(process.execPath, ["scripts/prepare-reader.cjs"]);
 run(process.execPath, ["scripts/icon.cjs"]);
