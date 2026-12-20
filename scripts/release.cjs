@@ -23,6 +23,6 @@ for (const name of fs.readdirSync(release).filter(name => name.endsWith(".dmg"))
   run("codesign", ["--verify", "--verbose=2", dmg]);
   run("spctl", ["--assess", "--type", "open", "--context", "context:primary-signature", "--verbose=2", dmg]);
 }
-const files = fs.readdirSync(release).filter(name => /\.(dmg|zip|blockmap|yml)$/.test(name));
+const files = fs.readdirSync(release).filter(name => /\.(dmg|zip|blockmap)$/.test(name) || name === "latest-mac.yml");
 fs.writeFileSync(path.join(release, "SHA256SUMS"), files.sort().map(name => `${crypto.createHash("sha256").update(fs.readFileSync(path.join(release, name))).digest("hex")}  ${name}`).join("\n") + "\n");
 console.log("Signed, notarized and stapled release artifacts are ready in release/.");

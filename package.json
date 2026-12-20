@@ -23,7 +23,8 @@
     "build:release": "npm test && node scripts/release.cjs",
     "test:updates": "npm run prepare:reader && node --test test/updates.test.cjs && node test/updates-ui.cjs",
     "prepare:fonts": "node scripts/prepare-fonts.cjs",
-    "publish:release": "node scripts/publish.cjs"
+    "publish:release": "node scripts/publish.cjs",
+    "test:updates:live": "node test/updates-live.cjs"
   },
   "devDependencies": {
     "@electron/packager": "20.3.1",

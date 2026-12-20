@@ -6,7 +6,7 @@
 
 ## 安装与更新
 
-下载 Release 中的 DMG，将 **Clip Reader** 拖入 **Applications**。Universal 包支持 Apple Silicon 和 Intel。正式发行包使用 Developer ID 签名、Hardened Runtime 和 Apple 公证。
+需要 macOS 13 或更高版本。下载 Release 中的 DMG，将 **Clip Reader** 拖入 **Applications**。Universal 包支持 Apple Silicon 和 Intel。正式发行包使用 Developer ID 签名、Hardened Runtime 和 Apple 公证。
 
 App 启动后会自动检查更新，也可以从 **Clip Reader → 检查更新…** 或 **设置 → 软件更新** 手动检查。找到新版本后点击“下载更新”，完成后点击“重启并安装”。文章、翻译缓存与划线保存在用户数据目录，更新不会替换这些数据。
 
@@ -31,6 +31,8 @@ npm start
 ```sh
 npm test                 # 无字体资源也能运行的 35 项单元测试
 npm run test:updates      # 设置中的更新流程与 IPC 边界
+# 使用已签名旧版的副本，验证 GitHub 下载、原生安装及文章/高亮保留
+CLIP_UPDATE_BASELINE='/path/to/older/Clip Reader.app' npm run test:updates:live
 npm run test:library      # 文章库和布局回归
 npm run test:video        # 视频导入与嵌入回退
 npm run build             # 本机调试包，带 ad-hoc 签名
