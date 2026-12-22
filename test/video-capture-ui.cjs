@@ -44,7 +44,8 @@ const root = path.resolve(__dirname, "..");
     await shell.evaluate(id => window.clipHost.library.open(id), yt.id);
     const reader = await readerPage(app); await reader.locator(".youtube-frame").waitFor();
     const embed = new URL(await reader.locator(".youtube-frame").getAttribute("src"));
-    assert.equal(embed.hostname, "127.0.0.1"); assert.equal(new URL(embed.searchParams.get("target")).pathname, "/embed/VZLZCx-bZBo");
+    assert.equal(embed.hostname, "www.youtube.com"); assert.equal(embed.pathname, "/embed/VZLZCx-bZBo");
+    assert.equal(await reader.locator(".youtube-frame").getAttribute("loading"), "eager");
     assert.equal(await reader.locator(".youtube-frame").getAttribute("referrerpolicy"), "strict-origin-when-cross-origin");
     const native = await add("https://x.com/writer/status/123456"); assert.equal(document(native).source, "x"); assert.match(document(native).blocks[0].url, /high\.mp4$/);
     await shell.evaluate(id => window.clipHost.library.open(id), native.id); await reader.locator("video.video").waitFor();
@@ -54,6 +55,6 @@ const root = path.resolve(__dirname, "..");
     assert.match(new URL(await reader.locator("iframe.quote-frame").getAttribute("src")).searchParams.get("target"), /platform\.twitter\.com\/embed\/Tweet\.html/);
     assert.equal(await reader.evaluate(() => window.captureCodeRan), undefined);
     await captureWorkspace(app, shell, path.join(root, "test-results/video-import.png"));
-    console.log("YouTube URL normalization, metadata-only videos, captions, deduplication, saved provider, existing iframe/referrer context, X MP4 selection and official embed fallback pass.");
+    console.log("YouTube URL normalization, metadata-only videos, captions, deduplication, saved provider, direct official iframe, eager loading, X MP4 selection and official embed fallback pass.");
   } finally { await app?.close(); fs.rmSync(profile, { recursive: true, force: true }); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

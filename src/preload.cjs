@@ -93,6 +93,21 @@ window.addEventListener("DOMContentLoaded", () => {
     ipcRenderer.on("reader:preferences", (_event, value) => { readerLocale = value.locale; syncSidebarToggle(); });
     document.body.appendChild(sidebarToggle);
     const card = document.getElementById("card");
+    const loadVideoEmbeds = () => card?.querySelectorAll("iframe.youtube-frame").forEach(frame => { frame.loading = "eager"; });
+    loadVideoEmbeds();
+    if (card) new MutationObserver(loadVideoEmbeds).observe(card, { childList: true, subtree: true });
+    window.addEventListener("message", event => {
+      if (!["https://platform.twitter.com", "https://platform.x.com"].includes(event.origin)) return;
+      const frame = [...(card?.querySelectorAll("iframe.quote-frame") || [])].find(frame => frame.contentWindow === event.source);
+      if (!frame) return;
+      let message = event.data;
+      if (typeof message === "string") { try { message = JSON.parse(message); } catch { return; } }
+      const notification = message?.["twttr.embed"];
+      const size = notification?.params?.[0];
+      if (notification?.method !== "twttr.private.resize" || !Number.isFinite(size?.height) || size.height < 1 || size.height > 20000 || !Number.isFinite(size?.width) || size.width < 1 || size.width > 5000) return;
+      const wrapper = frame.closest(".quote-frame-wrap");
+      if (wrapper) wrapper.style.height = `${Math.ceil(size.height)}px`;
+    });
     const attachHeading = () => {
       const title = card?.querySelector(".title");
       const wrap = document.querySelector(".wrap");

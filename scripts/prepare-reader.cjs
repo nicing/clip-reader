@@ -94,6 +94,13 @@ replaceFunction("getViewerHtmlPath", "function getViewerHtmlPath() { return wind
 replaceFunction("discoverBridge", "async function discoverBridge() { return { port: window.clipHost.port, health: { ok: true, locale: window.clipHost.locale } }; }");
 replaceFunction("bridgeBaseUrl", "function bridgeBaseUrl() { return window.clipHost.bridgeOrigin; }");
 replaceFunction("ensureLocalProxyServer", "async function ensureLocalProxyServer() { return window.clipHost.port; }");
+replaceFunction("toLocalProxyEmbedUrl", `async function toLocalProxyEmbedUrl(target) {
+  const value = String(target || "").trim();
+  if (!value) return "";
+  const url = new URL(value);
+  if (["www.youtube.com", "www.youtube-nocookie.com"].includes(url.hostname) && /^\\/embed\\/[\\w-]{11}$/.test(url.pathname)) return url.href;
+  return \`http://127.0.0.1:\${window.clipHost.port}/proxy?target=\${encodeURIComponent(url.href)}\`;
+}`);
 function adaptClipboard(node) {
   if (node.type === "FunctionDeclaration" && node.id?.name === "copyTextToClipboard") {
     replacements.push({ start: node.start, end: node.end, text: "async function copyTextToClipboard(text) { window.clipHost.copyText(String(text)); return true; }" });

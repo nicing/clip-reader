@@ -1,7 +1,7 @@
 {
   "name": "clip-reader",
   "productName": "Clip Reader",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "The Eagle Clip Reader as an independent macOS app",
   "main": "src/main.cjs",
@@ -24,7 +24,9 @@
     "test:updates": "npm run prepare:reader && node --test test/updates.test.cjs && node test/updates-ui.cjs",
     "prepare:fonts": "node scripts/prepare-fonts.cjs",
     "publish:release": "node scripts/publish.cjs",
-    "test:updates:live": "node test/updates-live.cjs"
+    "test:updates:live": "node test/updates-live.cjs",
+    "test:embeds": "npm run prepare:reader && node test/embed-layout-ui.cjs",
+    "test:embeds:live": "node test/embeds-live.cjs"
   },
   "devDependencies": {
     "@electron/packager": "20.3.1",

@@ -13,7 +13,7 @@ test("Reader CSS, markup and interaction functions stay identical to the plugin"
   const script = fs.readFileSync(path.join(root, "generated/viewer/clip.js"), "utf8");
   const originalScript = original.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
   const parse = (source) => acorn.parse(source, { ecmaVersion: "latest" }).body;
-  const adapters = new Set(["getViewerHtmlPath", "discoverBridge", "bridgeBaseUrl", "ensureLocalProxyServer", "copyTextToClipboard", "applyContentWidth", "updateReaderWidthButtons", "initHighlights", "saveHighlights", "startTranslation", "applyTranslationRender", "monitorTranslationSession"]);
+  const adapters = new Set(["getViewerHtmlPath", "discoverBridge", "bridgeBaseUrl", "ensureLocalProxyServer", "toLocalProxyEmbedUrl", "copyTextToClipboard", "applyContentWidth", "updateReaderWidthButtons", "initHighlights", "saveHighlights", "startTranslation", "applyTranslationRender", "monitorTranslationSession"]);
   function withoutAdapters(source) {
     source = source.replace(".concat(window.clipHost.readerFonts)", "");
     source = source.replace(/\/\* clip-reader-auto-translation \*\/[\s\S]*?\/\* clip-reader-auto-translation:end \*\//, "");

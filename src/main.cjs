@@ -599,6 +599,15 @@ app.whenReady().then(async () => {
   library = new ArticleLibrary(path.join(app.getPath("userData"), "articles"), (url) => captureArticle(url, captureController?.signal));
   xArticleSync = new XArticleSync({ filename: path.join(app.getPath("userData"), "x-article-sync.json"), library, fetch: (url, options) => xRequest.fetch(net, url, options), extract: extractXArticle, onChange: () => { if (!quitting) { notifyLibraryChanged(); broadcastPreferences(); } } });
   session.defaultSession.setPermissionRequestHandler((_contents, _permission, callback) => callback(false));
+  // Desktop WebViews must identify the installed app to the official player.
+  session.defaultSession.webRequest.onBeforeSendHeaders({ urls: ["https://www.youtube.com/embed/*", "https://www.youtube-nocookie.com/embed/*"] }, (details, callback) => {
+    const headers = { ...details.requestHeaders };
+    if (details.resourceType === "subFrame" && hosts.get(details.webContentsId)?.kind === "reader") {
+      for (const key of Object.keys(headers)) if (key.toLowerCase() === "referer") delete headers[key];
+      headers.Referer = "https://com.nicing.clip-reader/";
+    }
+    callback({ requestHeaders: headers });
+  });
   protocol.handle("clip-reader", async (request) => {
     const url = new URL(request.url);
     const relative = decodeURIComponent(url.pathname).replace(/^\/+/, "");

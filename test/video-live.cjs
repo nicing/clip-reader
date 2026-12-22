@@ -1,5 +1,5 @@
 const { _electron: electron } = require("playwright-core");
-const fs = require("node:fs"), os = require("node:os"), path = require("node:path");
+const fs = require("node:fs"), os = require("node:os"), path = require("node:path"), assert = require("node:assert/strict");
 const { workspacePage, readerPage, captureWorkspace } = require("./electron-ui.cjs");
 const root = path.resolve(__dirname, "..");
 (async () => {
@@ -16,6 +16,10 @@ const root = path.resolve(__dirname, "..");
       const fetch = net.fetch.bind(net);
       net.fetch = (input, options) => new URL(input).hostname === "translate.googleapis.com" ? Promise.resolve(Response.json({ src: "en", sentences: [{ trans: new URL(input).searchParams.get("q") }] })) : fetch(input, options);
       session.defaultSession.webRequest.onBeforeRequest({ urls: ["https://fonts.googleapis.com/*"] }, (_, callback) => callback({ cancel: true }));
+      globalThis.videoPlayerRequests = [];
+      session.defaultSession.webRequest.onSendHeaders({ urls: ["https://www.youtube.com/embed/*"] }, details => {
+        globalThis.videoPlayerRequests.push({ url: details.url, referer: Object.entries(details.requestHeaders).find(([key]) => key.toLowerCase() === "referer")?.[1] });
+      });
       const isolated = session.fromPartition("clip-article-import"), original = isolated.fetch.bind(isolated);
       globalThis.videoImportRequests = [];
       const beforeRequest = isolated.webRequest.onBeforeRequest.bind(isolated.webRequest);
@@ -32,7 +36,7 @@ const root = path.resolve(__dirname, "..");
     });
     const shell = await workspacePage(app);
     if (process.env.CLIP_VIDEO_VISIBLE) await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].show());
-    for (const [provider, url] of [["youtube", "https://www.youtube.com/watch?v=VZLZCx-bZBo&pp=ugUEEgJlbg%3D%3D"], ["x", "https://x.com/bndrw88/status/2134160684900602063"]]) {
+    for (const [provider, url] of [["youtube", process.env.CLIP_YOUTUBE_URL || "https://www.youtube.com/watch?v=VZLZCx-bZBo&pp=ugUEEgJlbg%3D%3D"], ["x", "https://x.com/bndrw88/status/2134160684900602063"]]) {
       if (process.env.CLIP_VIDEO_PROVIDER && process.env.CLIP_VIDEO_PROVIDER !== provider) continue;
       const started = Date.now();
       const saved = await shell.evaluate(url => window.clipHost.library.add(url), url);
@@ -44,7 +48,6 @@ const root = path.resolve(__dirname, "..");
       console.log(JSON.stringify({ phase: "opened", provider }));
       const reader = await readerPage(app);
       await reader.locator(provider === "youtube" ? ".youtube-frame" : "iframe.quote-frame,video.video").first().waitFor();
-      await reader.locator("iframe").evaluateAll(frames => frames.forEach(frame => { frame.loading = "eager"; }));
       try {
         let videoFrame;
         for (let attempt = 0; attempt < 100 && !videoFrame; attempt++) {
@@ -56,18 +59,18 @@ const root = path.resolve(__dirname, "..");
         }
         if (!videoFrame) throw new Error("Player did not create a video element.");
         await videoFrame.evaluate(() => { document.querySelector("video").muted = true; });
-        const playButton = videoFrame.locator(provider === "youtube" ? ".ytp-large-play-button" : '[data-testid="playButton"],button[aria-label*="Play"],button[aria-label*="播放"]');
-        if (await playButton.first().waitFor({ state: "visible", timeout: 5000 }).then(() => true).catch(() => false)) {
-          const box = await playButton.first().boundingBox();
-          await app.evaluate(({ webContents }, { url, x, y }) => {
-            const contents = webContents.getAllWebContents().find(contents => contents.getURL() === url);
-            contents.sendInputEvent({ type: "mouseDown", x, y, button: "left", clickCount: 1 });
-            contents.sendInputEvent({ type: "mouseUp", x, y, button: "left", clickCount: 1 });
-          }, { url: reader.url(), x: Math.round(box.x + box.width / 2), y: Math.round(box.y + box.height / 2) });
+        if (provider === "youtube") await reader.locator("#playAudioButton").click({ timeout: 10000 });
+        else {
+          const playButton = videoFrame.locator('[data-testid="playButton"],button[aria-label*="Play"],button[aria-label*="播放"]');
+          if (await playButton.first().waitFor({ state: "visible", timeout: 5000 }).then(() => true).catch(() => false)) await playButton.first().click({ timeout: 10000 });
+          else await videoFrame.evaluate(() => { void document.querySelector("video").play().catch(() => {}); });
         }
-        else await videoFrame.evaluate(() => { void document.querySelector("video").play().catch(() => {}); });
         await videoFrame.waitForFunction(() => { const video = document.querySelector("video"); return video.currentTime > .2 && video.readyState >= 2; }, null, { timeout: 15000 });
         item.playback = await videoFrame.evaluate(() => { const video = document.querySelector("video"); video.pause(); return { currentTime: video.currentTime, readyState: video.readyState, videoWidth: video.videoWidth }; });
+        if (provider === "youtube") {
+          item.playerRequests = await app.evaluate(() => globalThis.videoPlayerRequests);
+          assert.ok(item.playerRequests.some(request => request.referer === "https://com.nicing.clip-reader/"));
+        }
       } catch (error) {
         item.playbackError = error.message.split("\n")[0];
         item.frames = [];

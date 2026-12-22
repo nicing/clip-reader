@@ -44,3 +44,8 @@
   max-width: 100%;
   height: auto;
 }
+
+.quote-frame-wrap {
+  width: 550px;
+  max-width: 100%;
+}

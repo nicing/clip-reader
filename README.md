@@ -35,6 +35,8 @@ npm run test:updates      # 设置中的更新流程与 IPC 边界
 CLIP_UPDATE_BASELINE='/path/to/older/Clip Reader.app' npm run test:updates:live
 npm run test:library      # 文章库和布局回归
 npm run test:video        # 视频导入与嵌入回退
+npm run test:embeds       # YouTube 加载与 X 动态尺寸回归
+CLIP_READER_BUNDLE='/path/to/Clip Reader.app' npm run test:embeds:live # 签名包的实际播放和滚动条检查
 npm run build             # 本机调试包，带 ad-hoc 签名
 ```
 
