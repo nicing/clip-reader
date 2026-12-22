@@ -1,7 +1,7 @@
 {
   "name": "clip-reader",
   "productName": "Clip Reader",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "description": "The Eagle Clip Reader as an independent macOS app",
   "main": "src/main.cjs",
@@ -11,7 +11,7 @@
     "test": "node scripts/prepare-reader.cjs --skip-font-check && node --test test/*.test.cjs",
     "test:ui": "npm run prepare:reader && node test/reader-ui.cjs",
     "test:translation": "npm run prepare:reader && node test/auto-translation.cjs",
-    "test:x-sync": "npm run prepare:reader && node test/x-article-ui.cjs && node test/x-login-cleanup.cjs",
+    "test:x-sync": "npm run prepare:reader && node test/x-article-ui.cjs && node test/x-article-url-ui.cjs && node test/x-login-cleanup.cjs",
     "test:filters": "npm run prepare:reader && node test/article-filters-ui.cjs && node test/article-read-loading.cjs",
     "test:article-shortcuts": "npm run prepare:reader && node test/article-shortcuts-ui.cjs",
     "test:undo": "npm run prepare:reader && node test/article-undo-ui.cjs && node test/delete-loading.cjs",

@@ -1,7 +1,7 @@
 const { test } = require("node:test"), assert = require("node:assert/strict");
 const fs = require("node:fs"), os = require("node:os"), path = require("node:path");
 const acorn = require("acorn");
-const { youtubeVideoId, xVideoArticle, captureYouTube } = require("../src/video-capture.cjs");
+const { youtubeVideoId, xPostId, xVideoArticle, captureYouTube } = require("../src/video-capture.cjs");
 const { ArticleLibrary } = require("../src/library.cjs");
 
 test("video import reuses Clip helpers and recognizes YouTube URL forms without accepting lookalike hosts", () => {
@@ -24,6 +24,14 @@ test("X video variants select MP4 first, fall back to HLS and reject unsafe medi
   assert.equal(xVideoArticle(payload, "https://x.com/writer/status/123").blocks[0].type, "hls");
   payload.mediaDetails[0].video_info.variants[0].url = "https://evil.example/movie.m3u8";
   assert.equal(xVideoArticle(payload, "https://x.com/writer/status/123"), null);
+});
+test("X Article share URLs contain a tweet ID, while direct /i/article URLs contain an Article ID", () => {
+  for (const host of ["x.com", "www.x.com", "twitter.com", "www.twitter.com", "mobile.twitter.com"]) {
+    assert.equal(xPostId(`https://${host}/jeiting/article/2135076783011815555?share=1`), "2135076783011815555");
+    assert.equal(xPostId(`https://${host}/jeiting/status/2135076783011815555`), "2135076783011815555");
+  }
+  assert.equal(xPostId("https://x.com/i/article/2135022690750623744"), "");
+  assert.equal(xPostId("https://x.com.evil.example/jeiting/article/2135076783011815555"), "");
 });
 test("YouTube metadata-only videos save and optional caption URLs stay on the expected endpoint", async t => {
   const requests = [];

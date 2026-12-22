@@ -232,7 +232,11 @@ class ArticleLibrary {
     const statusId = value => { try { const parsed = new URL(value); return ["x.com", "www.x.com", "twitter.com", "www.twitter.com"].includes(parsed.hostname) ? parsed.pathname.match(/\/status\/(\d+)/)?.[1] : null; } catch { return null; } };
     const articleId = value => { try { const parsed = new URL(value); return ["x.com", "www.x.com", "twitter.com", "www.twitter.com"].includes(parsed.hostname) ? parsed.pathname.match(/\/article\/(\d+)/)?.[1] : null; } catch { return null; } };
     const existing = this.list().find((entry) => !entry.duplicateOf && (entry.url === url || entry.inputURL === url || preparedArticle?.xArticleId && (entry.xArticleId === preparedArticle.xArticleId || articleId(entry.url) === preparedArticle.xArticleId || statusId(url) && statusId(entry.url) === statusId(url))));
-    const needsRefresh = (entry) => entry && entry.extractionVersion !== EXTRACTION_VERSION && ["mp.weixin.qq.com", "x.com", "www.x.com", "twitter.com", "www.twitter.com"].includes(new URL(entry.url).hostname);
+    const needsRefresh = (entry, full = preparedArticle) => {
+      if (!entry) return false;
+      if (full?.xArticleId && entry.xArticleId !== full.xArticleId && statusId(entry.url) && statusId(entry.url) === statusId(full.url)) return true;
+      return entry.extractionVersion !== EXTRACTION_VERSION && ["mp.weixin.qq.com", "x.com", "www.x.com", "twitter.com", "www.twitter.com"].includes(new URL(entry.url).hostname);
+    };
     if (existing && !needsRefresh(existing)) return { entry: existing, duplicate: true };
     if (this.busy) throw Object.assign(new Error("An article is already being added."), { code: "BUSY" });
     this.busy = true;
@@ -241,7 +245,7 @@ class ArticleLibrary {
       const article = preparedArticle || await this.extract(url);
       const resolvedURL = articleURL(article.url);
       const redirected = this.list().find((entry) => !entry.duplicateOf && (entry.url === resolvedURL || entry.inputURL === resolvedURL));
-      if (redirected && !needsRefresh(redirected)) return { entry: redirected, duplicate: true };
+      if (redirected && !needsRefresh(redirected, article)) return { entry: redirected, duplicate: true };
       if (!article.title || !article.text || !Array.isArray(article.blocks) || !article.blocks.length) throw Object.assign(new Error("No readable article was found."), { code: "NO_ARTICLE" });
       const previous = existing || redirected ? this.entry((existing || redirected).id) : null;
       const id = previous?.id || crypto.randomUUID();

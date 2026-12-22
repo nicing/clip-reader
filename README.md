@@ -29,7 +29,7 @@ npm start
 `vendor/clip/` 保留本版使用的 Clip Reader 页面、服务与抓取代码，构建完全在本仓库完成，无需相邻 Eagle 仓库，也无需运行 Eagle。`generated/` 是构建结果，不要直接修改。
 
 ```sh
-npm test                 # 无字体资源也能运行的 35 项单元测试
+npm test                 # 无字体资源也能运行的 38 项单元测试
 npm run test:updates      # 设置中的更新流程与 IPC 边界
 # 使用已签名旧版的副本，验证 GitHub 下载、原生安装及文章/高亮保留
 CLIP_UPDATE_BASELINE='/path/to/older/Clip Reader.app' npm run test:updates:live

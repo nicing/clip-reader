@@ -140,8 +140,10 @@ class XBookmarksClient {
   async page(cursor, credentials, signal) { return parsePage(await this.request("Bookmarks", { count: 20, ...(cursor ? { cursor } : {}) }, credentials, signal)); }
   async article(item, credentials, signal) {
     const payload = await this.request("TweetResultByRestId", { tweetId: item.tweetId, withCommunity: false, includePromotedContent: false, withVoice: false }, credentials, signal);
-    const full = articleFromTweet(payload?.data?.tweetResult?.result);
-    if (!full || full.id !== item.id || (!full.article.content_state?.blocks?.length && !full.article.plain_text)) throw failure("X_ARTICLE_UNAVAILABLE");
+    const tweet = unwrap(payload?.data?.tweetResult?.result);
+    const full = articleFromTweet(tweet);
+    if (!item.id && !full && String(tweet?.rest_id || tweet?.legacy?.id_str) === item.tweetId && !tweet.article?.article_results?.result) return null;
+    if (!full || full.tweetId !== item.tweetId || item.id && full.id !== item.id || (!full.article.content_state?.blocks?.length && !full.article.plain_text?.trim())) throw failure("X_ARTICLE_UNAVAILABLE");
     return full;
   }
 }

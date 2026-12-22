@@ -8,7 +8,8 @@ function youtubeVideoId(input) {
 }
 function xPostId(input) {
   const url = new URL(input);
-  return ["x.com", "www.x.com", "twitter.com", "www.twitter.com", "mobile.twitter.com"].includes(url.hostname) ? url.pathname.match(/\/status\/(\d+)/)?.[1] || "" : "";
+  if (!["x.com", "www.x.com", "twitter.com", "www.twitter.com", "mobile.twitter.com"].includes(url.hostname)) return "";
+  return url.pathname.match(/\/status\/(\d+)/)?.[1] || url.pathname.match(/^\/(?!i\/)[A-Za-z0-9_]{1,15}\/article\/(\d+)\/?$/)?.[1] || "";
 }
 function safeVideoURL(value) {
   try { const url = new URL(value); return url.protocol === "https:" && url.hostname === "video.twimg.com" && !url.username && !url.password && /\.(mp4|m3u8)$/i.test(url.pathname) ? url.href : ""; } catch { return ""; }

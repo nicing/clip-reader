@@ -596,7 +596,12 @@ app.whenReady().then(async () => {
   updates = new UpdateController({ updater: require("electron-updater").autoUpdater, version: app.getVersion(), enabled: app.isPackaged, prepareInstall: async () => { await libraryMutationTask; } });
   updates.on("changed", () => { if (!quitting) broadcastPreferences(); });
   bridge = await startBridge({ locale, fetch: (url, options) => net.fetch(url, options) });
-  library = new ArticleLibrary(path.join(app.getPath("userData"), "articles"), (url) => captureArticle(url, captureController?.signal));
+  library = new ArticleLibrary(path.join(app.getPath("userData"), "articles"), (url) => captureArticle(url, captureController?.signal, async (tweetId, signal, required) => {
+    if (!required && !xArticleSync.state.browser) return null;
+    const credentials = await xArticleSync.client.login({ browser: xArticleSync.state.browser, profile: xArticleSync.state.profile }, signal);
+    const full = await xArticleSync.client.article({ tweetId }, credentials, signal);
+    return full ? extractXArticle(full, signal) : null;
+  }));
   xArticleSync = new XArticleSync({ filename: path.join(app.getPath("userData"), "x-article-sync.json"), library, fetch: (url, options) => xRequest.fetch(net, url, options), extract: extractXArticle, onChange: () => { if (!quitting) { notifyLibraryChanged(); broadcastPreferences(); } } });
   session.defaultSession.setPermissionRequestHandler((_contents, _permission, callback) => callback(false));
   // Desktop WebViews must identify the installed app to the official player.

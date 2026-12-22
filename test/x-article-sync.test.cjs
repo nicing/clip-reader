@@ -58,6 +58,29 @@ test("GraphQL errors do not advance bookmarks; rate limits/auth failures remain 
   await assert.rejects(client.article({ id: "20", tweetId: "2" }, credentials, signal), { code: "X_ARTICLE_UNAVAILABLE" });
 });
 
+test("manual X Article imports resolve unknown Article IDs and reject previews and mismatched posts", async () => {
+  const signal = new AbortController().signal, credentials = {};
+  let value = tweet("2", "20");
+  const client = new XBookmarksClient(async url => {
+    const parsed = new URL(url);
+    assert.equal(JSON.parse(parsed.searchParams.get("variables")).tweetId, "2");
+    assert.equal(JSON.parse(parsed.searchParams.get("fieldToggles")).withArticleRichContentState, true);
+    return Response.json({ data: { tweetResult: { result: value } } });
+  });
+  assert.equal((await client.article({ tweetId: "2" }, credentials, signal)).id, "20");
+  value = { tweet: tweet("2", "20") };
+  assert.equal((await client.article({ tweetId: "2" }, credentials, signal)).id, "20");
+  value = tweet("3", "20");
+  await assert.rejects(client.article({ tweetId: "2" }, credentials, signal), { code: "X_ARTICLE_UNAVAILABLE" });
+  value = tweet("2", "20"); delete value.article.article_results.result.content_state;
+  await assert.rejects(client.article({ tweetId: "2" }, credentials, signal), { code: "X_ARTICLE_UNAVAILABLE" });
+  value = tweet("2");
+  assert.equal(await client.article({ tweetId: "2" }, credentials, signal), null);
+  await assert.rejects(client.article({ id: "20", tweetId: "2" }, credentials, signal), { code: "X_ARTICLE_UNAVAILABLE" });
+  value = { __typename: "TweetUnavailable" };
+  await assert.rejects(client.article({ tweetId: "2" }, credentials, signal), { code: "X_ARTICLE_UNAVAILABLE" });
+});
+
 test("an interrupted incremental scan resumes its cursor instead of skipping known head pages", async t => {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), "clip-x-resume-")); t.after(() => fs.rmSync(folder, { recursive: true, force: true }));
   const library = new ArticleLibrary(path.join(folder, "articles"), async () => {});

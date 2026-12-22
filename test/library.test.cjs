@@ -39,6 +39,27 @@ test("failed and concurrent additions leave no incomplete library entries", asyn
   assert.deepEqual(fs.readdirSync(directory), []);
 });
 
+test("a resolved X Article replaces a saved post preview in place and keeps highlights", async t => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "clip-x-preview-refresh-"));
+  t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
+  const url = "https://x.com/writer/status/200";
+  let full = false;
+  const library = new ArticleLibrary(directory, async () => ({ url, title: full ? "Full Article" : "Preview", text: full ? "The entire article." : "Short preview", blocks: [{ type: "text", text: "Saved text" }], ...(full ? { xArticleId: "300" } : {}) }));
+  const original = (await library.add(url)).entry;
+  const highlights = path.join(path.dirname(library.filename(original.id)), "highlights.json");
+  fs.writeFileSync(highlights, "saved highlights");
+  full = true;
+  const updated = await library.add("https://x.com/writer/article/200");
+  assert.equal(updated.duplicate, false);
+  assert.equal(updated.entry.id, original.id);
+  assert.equal(updated.entry.savedAt, original.savedAt);
+  assert.equal(updated.entry.xArticleId, "300");
+  assert.equal(JSON.parse(fs.readFileSync(library.filename(original.id))).text, "The entire article.");
+  assert.equal(fs.readFileSync(highlights, "utf8"), "saved highlights");
+  assert.equal(library.list().length, 1);
+  assert.equal((await library.add("https://x.com/writer/article/200")).duplicate, true);
+});
+
 test("re-adding a legacy platform article refreshes it in place and retains highlights", async (t) => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "clip-library-refresh-"));
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }));

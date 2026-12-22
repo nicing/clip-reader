@@ -8,7 +8,9 @@ const MAX_HTML_BYTES = 8 * 1024 * 1024;
 const failure = (code, message) => Object.assign(new Error(message || code), { code });
 let importSession;
 
-async function captureArticle(input, signal) {
+async function captureArticle(input, signal, resolveXArticle) {
+  const url = articleURL(input);
+  const x = Boolean(xPostId(url));
   if (!importSession) {
     importSession = session.fromPartition("clip-article-import", { cache: false });
     importSession.setPermissionRequestHandler((_contents, _permission, callback) => callback(false));
@@ -16,7 +18,7 @@ async function captureArticle(input, signal) {
     importSession.on("will-download", (event) => event.preventDefault());
   }
   const isolated = importSession;
-  const timeout = AbortSignal.timeout(25000);
+  const timeout = AbortSignal.timeout(x && resolveXArticle ? 70000 : 25000);
   const abort = signal ? AbortSignal.any([signal, timeout]) : timeout;
   let worker;
   const stop = () => { if (worker && !worker.isDestroyed()) worker.destroy(); };
@@ -79,12 +81,13 @@ async function captureArticle(input, signal) {
     return worker.webContents.executeJavaScript(`${name}(...${JSON.stringify(args)})`);
   }
   try {
-    const url = articleURL(input);
     let article;
     if (youtubeVideoId(url)) article = await captureYouTube(url, request, inspect);
     else {
-      const x = Boolean(xPostId(url));
-      if (x) article = await captureXVideo(url, request);
+      const articleShare = x && new URL(url).pathname.includes("/article/");
+      if (x && resolveXArticle) article = await resolveXArticle(xPostId(url), abort, articleShare);
+      if (!article && articleShare) throw failure("X_ARTICLE_UNAVAILABLE");
+      if (!article && x) article = await captureXVideo(url, request);
       if (!article) {
         let page;
         try { page = await request(url, x ? { timeout: 8000 } : {}); }
@@ -93,7 +96,10 @@ async function captureArticle(input, signal) {
           if (page.contentType && !/text\/html|application\/xhtml\+xml/i.test(page.contentType)) throw failure("NOT_HTML");
           article = await inspect("extractArticle", page.body, page.url);
         }
-        if (!article && x && !await inspect("isXArticlePreview", page?.body || "", url)) article = await captureXEmbed(url, request, inspect);
+        if (!article && x) {
+          if (await inspect("isXArticlePreview", page?.body || "", url)) throw failure("X_ARTICLE_UNAVAILABLE");
+          article = await captureXEmbed(url, request, inspect);
+        }
       }
     }
     abort.throwIfAborted();
