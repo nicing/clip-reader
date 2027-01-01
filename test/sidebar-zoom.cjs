@@ -43,8 +43,8 @@ const { workspacePage, readerPage } = require("./electron-ui.cjs");
     await reader.locator("#typographyToggle").click();
     const gutterBeforeSteps = (await layout()).left;
     for (let step = 0; step < 4; step++) {
-      await reader.locator('[data-step-control="width"][data-step-dir="1"]').click();
-      assert.equal((await layout()).left, gutterBeforeSteps + (step + 1) * 16, "each click must change the current gutter by exactly one step");
+      await reader.locator('[data-step-control="width"][data-step-dir="-1"]').click();
+      assert.equal((await layout()).left, gutterBeforeSteps + (step + 1) * 16, "the left button must increase both gutters by exactly one step and narrow the article");
     }
     await reader.keyboard.press("Escape");
     const narrow = await layout(); assert.equal(narrow.width, 1200 - 2 * (gutterBeforeSteps + 64));
@@ -56,17 +56,20 @@ const { workspacePage, readerPage } = require("./electron-ui.cjs");
     await reader.waitForFunction(() => innerWidth === 540);
     const compact = await layout(); assert.ok(compact.width >= 320 && compact.left >= 24 && Math.abs(compact.left - compact.right) <= 1);
     await reader.locator("#typographyToggle").click();
-    await reader.locator('[data-step-control="width"][data-step-dir="-1"]').click();
+    await reader.locator('[data-step-control="width"][data-step-dir="1"]').click();
     assert.equal((await layout()).left, compact.left - 16, "resizing must not reset the next step to the minimum gutter");
     await reader.keyboard.press("Escape");
     await application.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1060, 744));
     await reader.waitForFunction(() => innerWidth === 820);
     await reader.locator("#typographyToggle").click();
-    const decrease = reader.locator('[data-step-control="width"][data-step-dir="-1"]');
-    const increase = reader.locator('[data-step-control="width"][data-step-dir="1"]');
+    const decrease = reader.locator('[data-step-control="width"][data-step-dir="1"]');
+    const increase = reader.locator('[data-step-control="width"][data-step-dir="-1"]');
+    assert.ok(await increase.evaluate(button => button.getBoundingClientRect().left < button.nextElementSibling.getBoundingClientRect().left), "increase-gutter button must be on the left");
+    assert.match(await increase.getAttribute("aria-label"), /增大左右边距|Increase Side margins/);
+    assert.match(await decrease.getAttribute("aria-label"), /减小左右边距|Decrease Side margins/);
     for (let step = 0; step < 40 && !await decrease.isDisabled(); step++) {
       const before = (await layout()).left;
-      await decrease.click(); assert.equal((await layout()).left, Math.max(24, before - 16));
+      await decrease.click(); assert.equal((await layout()).left, Math.max(24, before - 16), "the right button must reduce both gutters and widen the article");
     }
     assert.equal((await layout()).left, 24); assert.ok(await decrease.isDisabled());
     await reader.keyboard.press("Escape");
@@ -88,7 +91,7 @@ const { workspacePage, readerPage } = require("./electron-ui.cjs");
     assert.equal((await layout()).left, 250); assert.ok(await increase.isDisabled());
     await application.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(780, 744));
     await reader.waitForFunction(() => innerWidth === 540);
-    assert.equal((await layout()).left, 110); await reader.waitForFunction(() => document.querySelector('[data-step-control="width"][data-step-dir="1"]').disabled);
+    assert.equal((await layout()).left, 110); await reader.waitForFunction(() => document.querySelector('[data-step-control="width"][data-step-dir="-1"]').disabled);
     await decrease.click(); assert.equal((await layout()).left, 94, "a clamped saved gutter must step from the visible margin, not jump to the minimum");
     await increase.click(); assert.equal((await layout()).left, 110); assert.ok(await increase.isDisabled());
     await reader.reload(); await reader.locator(".title").waitFor(); assert.equal((await layout()).left, 110);

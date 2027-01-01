@@ -12,10 +12,11 @@ fs.mkdirSync(path.join(output, "viewer"), { recursive: true });
 for (const name of ["_locales", "lib"]) {
   fs.cpSync(path.join(plugin, name), path.join(output, name), { recursive: true });
 }
-for (const [locale, label] of Object.entries({ zh_CN: "对照翻译", zh_TW: "對照翻譯" })) {
+for (const [locale, label] of Object.entries({ zh_CN: "对照翻译", zh_TW: "對照翻譯", en: null })) {
   const filename = path.join(output, "_locales", `${locale}.json`);
   const messages = JSON.parse(fs.readFileSync(filename, "utf8"));
-  messages.viewer.translate.immersive = label;
+  if (label) messages.viewer.translate.immersive = label;
+  if (locale === "en") messages.viewer.typography.width = "Side margins";
   fs.writeFileSync(filename, JSON.stringify(messages, null, 2) + "\n");
 }
 for (const name of ["icon-assets.js", "hls.min.js"]) {
@@ -275,7 +276,7 @@ replaceFunction("applyContentWidth", `function applyContentWidth(presetId, direc
   if (direction) {
     const current = (card.clientWidth - contentRoot.getBoundingClientRect().width) / 2;
     const maximum = Math.max(24, (card.clientWidth - 320) / 2);
-    readerGutter = Math.max(24, Math.min(maximum, current + direction * 16));
+    readerGutter = Math.max(24, Math.min(maximum, current - direction * 16));
   } else if (!Number.isFinite(readerGutter)) {
     const preset = widthPresets.find(item => item.id === presetId) || widthPresets.find(item => item.id === defaultWidthPresetId);
     readerGutter = (card.clientWidth - Number.parseFloat(preset.value)) / 2;
@@ -290,8 +291,11 @@ function updateReaderWidthButtons() {
   const current = (card.clientWidth - contentRoot.getBoundingClientRect().width) / 2;
   const maximum = Math.max(24, (card.clientWidth - 320) / 2);
   for (const button of stepButtons.filter(button => button.getAttribute("data-step-control") === "width")) {
-    button.disabled = Number(button.getAttribute("data-step-dir")) < 0 ? current <= 24.5 : current >= maximum - .5;
+    const increasesGutter = Number(button.getAttribute("data-step-dir")) < 0;
+    button.disabled = increasesGutter ? current >= maximum - .5 : current <= 24.5;
     button.setAttribute("aria-disabled", String(button.disabled));
+    const label = i18nText("viewer.typography.width", undefined, "Width");
+    button.setAttribute("aria-label", i18nText(increasesGutter ? "viewer.typography.increase" : "viewer.typography.decrease", { label }, (increasesGutter ? "Increase " : "Decrease ") + label.toLowerCase()));
   }
 }`);
 const widthStep = findNode(viewerAst, (node) => node.type === "CallExpression" && node.callee.name === "applyContentWidth" && node.arguments[0]?.callee?.name === "getNextPresetId");

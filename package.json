@@ -1,7 +1,7 @@
 {
   "name": "clip-reader",
   "productName": "Clip Reader",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "description": "The Eagle Clip Reader as an independent macOS app",
   "main": "src/main.cjs",
