@@ -1,7 +1,7 @@
 {
   "name": "clip-reader",
   "productName": "Clip Reader",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "private": true,
   "description": "The Eagle Clip Reader as an independent macOS app",
   "main": "src/main.cjs",
@@ -18,7 +18,7 @@
     "test:highlights": "npm run prepare:reader && node test/highlights-ui.cjs && node test/highlight-navigation-ui.cjs",
     "test:video": "npm run prepare:reader && node --test test/video-capture.test.cjs && node test/video-capture-ui.cjs && node test/platform-extraction.cjs",
     "test:video:live": "npm run prepare:reader && node test/video-live.cjs",
-    "test:library": "npm run prepare:reader && node test/library-ui.cjs && node test/navigation-close.cjs && node test/delete-loading.cjs && node test/sidebar-zoom.cjs && node test/sidebar-resize.cjs && node test/sidebar-shortcuts.cjs && node test/window-activation.cjs && node test/two-column-ui.cjs && node test/settings-ui.cjs && node test/fonts-ui.cjs && node test/reader-heading.cjs",
+    "test:library": "npm run prepare:reader && node test/library-ui.cjs && node test/navigation-close.cjs && node test/delete-loading.cjs && node test/sidebar-zoom.cjs && node test/sidebar-idle.cjs && node test/sidebar-resize.cjs && node test/sidebar-shortcuts.cjs && node test/window-activation.cjs && node test/two-column-ui.cjs && node test/settings-ui.cjs && node test/fonts-ui.cjs && node test/reader-heading.cjs",
     "build": "npm test && npm run prepare:reader && node scripts/package.cjs",
     "build:release": "npm test && node scripts/release.cjs",
     "test:updates": "npm run prepare:reader && node --test test/updates.test.cjs && node test/updates-ui.cjs",

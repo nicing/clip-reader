@@ -89,6 +89,9 @@ window.addEventListener("DOMContentLoaded", () => {
     };
     syncSidebarToggle();
     sidebarToggle.addEventListener("click", () => ipcRenderer.send("reader:toggle-sidebar"));
+    for (const type of ["mouseenter", "pointermove", "mouseleave", "focusin", "focusout", "pointerdown", "click"]) {
+      sidebarToggle.addEventListener(type, () => document.getElementById("viewerToolbar")?.dispatchEvent(new Event(type)));
+    }
     window.addEventListener("storage", (event) => { if (event.key === "clip-sidebar-expanded") syncSidebarToggle(); });
     ipcRenderer.on("reader:preferences", (_event, value) => { readerLocale = value.locale; syncSidebarToggle(); });
     document.body.appendChild(sidebarToggle);

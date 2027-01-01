@@ -4,6 +4,11 @@
   top: 16px;
   z-index: 61;
   -webkit-app-region: no-drag;
+  transition: opacity 0.2s ease;
+}
+
+body:has(#viewerToolbar.is-idle) #reader-sidebar-toggle {
+  opacity: 0.5;
 }
 
 #reader-sidebar-toggle[hidden] {

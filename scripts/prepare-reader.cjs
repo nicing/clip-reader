@@ -271,6 +271,11 @@ replacements.push({ start: translateBinding.end, end: translateBinding.end, text
 const fontItems = findNode(viewerAst, (node) => node.type === "VariableDeclarator" && node.id.name === "fontItems");
 if (!fontItems || fontItems.init.type !== "ArrayExpression") throw new Error("Reader font list boundary changed");
 replacements.push({ start: fontItems.init.end, end: fontItems.init.end, text: ".concat(window.clipHost.readerFonts)" });
+replaceFunction("isToolbarInteractionActive", `function isToolbarInteractionActive() {
+  const active = document.activeElement;
+  if (!(active instanceof HTMLElement) || !active.matches(":focus-visible")) return false;
+  return !!active.closest("#viewerToolbar, #toolbarPanel, #reader-sidebar-toggle");
+}`);
 replaceFunction("applyContentWidth", `function applyContentWidth(presetId, direction = 0) {
   let readerGutter = Number.parseFloat(localStorage.getItem("clip-reader-gutter"));
   if (direction) {
